@@ -3,256 +3,1087 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestión | E-Learning</title>
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <title>EduCore Academy | Portal de Gestión Académica</title>
+    <!-- Google Fonts: Editorial + Corporativa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <style>
-        /* Estética Corporativa Clean SaaS */
+        :root {
+            --navy-950: #09172b;
+            --navy-900: #0f2544;
+            --navy-800: #173763;
+            --navy-700: #1f4880;
+            --gold-600: #b0861c;
+            --gold-500: #c59b27;
+            --gold-100: #fbf6e8;
+            --slate-900: #1e293b;
+            --slate-600: #475569;
+            --slate-200: #e2e8f0;
+            --bg-ivory: #f8fafc;
+        }
+
         body {
-            background-color: #f4f6f9;
-            color: #333;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-ivory);
+            color: var(--slate-900);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        .navbar-brand {
-            font-weight: 600;
-            letter-spacing: 0.5px;
+
+        .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
         }
-        .card {
-            border: none;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            transition: all 0.2s ease-in-out;
+
+        /* Navbar Institucional */
+        .navbar-academy {
+            background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+            border-bottom: 3px solid var(--gold-500);
         }
-        .card-header {
-            background-color: #fff;
-            border-bottom: 1px solid #edf2f9;
-            font-weight: 600;
-            color: #2c3e50;
-            padding: 1rem 1.25rem;
+
+        .crest-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(197, 155, 39, 0.14);
+            border: 1px solid rgba(197, 155, 39, 0.45);
+            color: var(--gold-500);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
         }
-        .form-control:focus {
-            border-color: #0d6efd;
-            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+
+        .btn-gold-outline {
+            color: #f8e7b5;
+            border: 1px solid rgba(197, 155, 39, 0.55);
+            background: rgba(197, 155, 39, 0.08);
+            font-weight: 500;
+            transition: all 0.2s ease;
         }
-        .table thead th {
-            background-color: #f8f9fa;
-            color: #495057;
-            font-weight: 600;
-            text-transform: uppercase;
+
+        .btn-gold-outline:hover {
+            background: var(--gold-500);
+            color: var(--navy-950);
+            border-color: var(--gold-500);
+        }
+
+        /* Hero Banner */
+        .hero-academy {
+            background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+            color: #ffffff;
+            padding: 2.25rem 0 4.25rem 0;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            color: #cbd5e1;
+            max-width: 680px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
             font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
         }
-        .table tbody tr:hover {
-            background-color: #f8f9fa;
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #f59e0b;
         }
-        .btn-action {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.875rem;
+
+        .status-dot.online {
+            background-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .status-dot.error {
+            background-color: #ef4444;
+        }
+
+        /* KPI Cards */
+        .kpi-wrapper {
+            margin-top: -2.6rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 1.25rem 1.35rem;
+            box-shadow: 0 10px 25px -5px rgba(15, 37, 68, 0.06);
+            height: 100%;
+            border-top: 3px solid var(--navy-900);
+        }
+
+        .kpi-card.gold-accent {
+            border-top-color: var(--gold-500);
+        }
+
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: #f1f5f9;
+            color: var(--navy-900);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .kpi-card.gold-accent .kpi-icon {
+            background-color: var(--gold-100);
+            color: var(--gold-600);
+        }
+
+        /* Navegación por Módulos */
+        .nav-academy {
+            background: #ffffff;
+            padding: 0.4rem;
+            border-radius: 12px;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 2px 8px rgba(15, 37, 68, 0.04);
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .nav-academy .nav-link {
+            color: var(--slate-600);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            padding: 0.55rem 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-academy .nav-link:hover {
+            color: var(--navy-900);
+            background-color: #f1f5f9;
+        }
+
+        .nav-academy .nav-link.active {
+            background-color: var(--navy-900);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(15, 37, 68, 0.2);
+        }
+
+        /* Tarjetas y Tablas */
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(15, 37, 68, 0.04);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--slate-200);
+            padding: 1.1rem 1.35rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-weight: 700;
+            color: var(--navy-900);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .btn-navy {
+            background-color: var(--navy-900);
+            border-color: var(--navy-900);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-navy:hover {
+            background-color: var(--navy-800);
+            border-color: var(--navy-800);
+            color: #ffffff;
+        }
+
+        .form-label-academic {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--slate-600);
+            margin-bottom: 0.35rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--navy-700);
+            box-shadow: 0 0 0 0.2rem rgba(15, 37, 68, 0.12);
+        }
+
+        .table-academic thead th {
+            background-color: #f8fafc;
+            color: var(--slate-600);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--slate-200);
+            padding: 0.85rem 1rem;
+        }
+
+        .table-academic tbody td {
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .avatar-initials {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--navy-900);
+            color: #f8e7b5;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gold-500);
+            flex-shrink: 0;
+        }
+
+        .badge-grade {
+            background-color: var(--gold-100);
+            color: #85610d;
+            border: 1px solid rgba(197, 155, 39, 0.4);
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: auto;
+            background-color: #ffffff;
+            border-top: 1px solid var(--slate-200);
+            color: var(--slate-600);
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
 
-<!-- Navbar Corporativo -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+<!-- Navbar Institucional -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-academy py-3">
     <div class="container">
-        <a class="navbar-brand" href="#"><i class="bi bi-mortarboard-fill me-2"></i>EduCore E-Learning</a>
+        <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+            <span class="crest-box"><i class="bi bi-mortarboard-fill"></i></span>
+            <div>
+                <div class="font-serif fw-bold fs-5 lh-1 text-white">EduCore Academy</div>
+                <small class="text-white-50" style="font-size: 0.74rem; letter-spacing: 0.04em;">VICERRECTORÍA ACADÉMICA & REGISTRO</small>
+            </div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+            <a href="https://java-elearning-platform.onrender.com/swagger-ui/index.html" target="_blank" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-braces me-1"></i>Swagger API
+            </a>
+            <a href="https://github.com/bcontrerasnb-cmd/java-elearning-platform" target="_blank" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-github me-1"></i>Código
+            </a>
+            <a id="btnVolverPortafolio" href="https://bcontrerasnb-cmd.github.io/" class="btn btn-sm btn-gold-outline">
+                <i class="bi bi-arrow-left-circle me-1"></i>Portafolio
+            </a>
+        </div>
     </div>
 </nav>
 
-<div class="container py-5">
-    <div class="row g-4">
-        
-        <!-- Formulario CRUD -->
-        <div class="col-lg-4">
-            <div class="card h-100">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <span id="formTitle">Registrar Nuevo Taller</span>
-                    <button type="button" id="btnCancelar" class="btn btn-sm btn-outline-secondary d-none" onclick="cancelarEdicion()">Cancelar</button>
+<!-- Hero Institucional -->
+<section class="hero-academy">
+    <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div>
+                <span class="text-uppercase fw-semibold d-block mb-1" style="color: #e6c667; font-size: 0.78rem; letter-spacing: 0.08em;">
+                    Sistema Integrado de Educación Continua
+                </span>
+                <h1 class="font-serif fw-bold mb-2" style="font-size: 1.95rem;">Portal de Gestión Académica y Matrículas</h1>
+                <p class="hero-subtitle mb-0 small">
+                    Administración centralizada de programas formativos, control transaccional de vacantes e historial de inscripciones impulsado por <strong>Java 21 + Spring Boot 3</strong>.
+                </p>
+            </div>
+            <div class="text-lg-end">
+                <div class="status-pill" id="apiStatusPill">
+                    <span class="status-dot" id="apiStatusDot"></span>
+                    <span id="apiStatusText">Conectando con API Render...</span>
                 </div>
-                <div class="card-body">
-                    <form id="formCurso">
-                        <input type="hidden" id="cursoId">
-                        
-                        <div class="mb-3">
-                            <label class="form-label text-muted small fw-bold">Nombre del Taller</label>
-                            <input type="text" id="nombre" class="form-control" placeholder="Ej. Java Intermedio" required>
+                <div class="mt-2">
+                    <button class="btn btn-sm btn-link text-white-50 text-decoration-none p-0" onclick="sincronizarTodo()">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Sincronizar registros
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tarjetas Ejecutivas KPI -->
+<div class="container kpi-wrapper mb-4">
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="text-muted small fw-semibold">Programas Activos</div>
+                        <div class="fs-3 fw-bold text-dark mt-1" id="kpiCursos">0</div>
+                        <div class="small text-muted" id="kpiCuposTotales">0 vacantes totales</div>
+                    </div>
+                    <div class="kpi-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card gold-accent">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="text-muted small fw-semibold">Estudiantes</div>
+                        <div class="fs-3 fw-bold text-dark mt-1" id="kpiAlumnos">0</div>
+                        <div class="small text-muted">Padrón institucional</div>
+                    </div>
+                    <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="text-muted small fw-semibold">Matrículas Vigentes</div>
+                        <div class="fs-3 fw-bold text-dark mt-1" id="kpiInscripciones">0</div>
+                        <div class="small text-muted">Actas registradas</div>
+                    </div>
+                    <div class="kpi-icon"><i class="bi bi-file-earmark-check-fill"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="kpi-card gold-accent">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="text-muted small fw-semibold">Ocupación Académica</div>
+                        <div class="fs-3 fw-bold text-dark mt-1" id="kpiOcupacion">0%</div>
+                        <div class="small text-muted" id="kpiDisponibles">0 cupos libres</div>
+                    </div>
+                    <div class="kpi-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contenido Principal -->
+<main class="container pb-5">
+
+    <!-- Pestañas de Módulos -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <ul class="nav nav-pills nav-academy" id="academyTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-cursos-btn" data-bs-toggle="pill" data-bs-target="#pane-cursos" type="button" role="tab">
+                    <i class="bi bi-book-half me-2"></i>Catálogo de Cursos
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-matriculas-btn" data-bs-toggle="pill" data-bs-target="#pane-matriculas" type="button" role="tab">
+                    <i class="bi bi-patch-check me-2"></i>Matrículas e Inscripciones
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-alumnos-btn" data-bs-toggle="pill" data-bs-target="#pane-alumnos" type="button" role="tab">
+                    <i class="bi bi-person-vcard me-2"></i>Directorio de Estudiantes
+                </button>
+            </li>
+        </ul>
+
+        <div class="input-group" style="max-width: 290px;">
+            <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="buscadorGlobal" class="form-control border-start-0" placeholder="Filtrar programas o alumnos..." oninput="aplicarFiltroGlobal()">
+        </div>
+    </div>
+
+    <div class="tab-content">
+
+        <!-- MÓDULO 1: CATÁLOGO DE CURSOS -->
+        <div class="tab-pane fade show active" id="pane-cursos" role="tabpanel">
+            <div class="row g-4">
+                <!-- Formulario de Programa -->
+                <div class="col-lg-4">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title" id="cursoFormTitle">
+                                <i class="bi bi-plus-square me-2 text-primary"></i>Nuevo Programa Académico
+                            </h2>
+                            <button type="button" id="btnCancelarCurso" class="btn btn-sm btn-outline-secondary d-none" onclick="resetFormCurso()">
+                                Cancelar
+                            </button>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label text-muted small fw-bold">Descripción</label>
-                            <textarea id="descripcion" class="form-control" rows="3" placeholder="Objetivos del taller..." required></textarea>
+                        <div class="p-4">
+                            <form id="formCurso">
+                                <input type="hidden" id="cursoId">
+                                <div class="mb-3">
+                                    <label class="form-label-academic">Nombre del Programa / Taller</label>
+                                    <input type="text" id="cursoNombre" class="form-control" placeholder="Ej. Arquitectura Microservicios Java" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-academic">Descripción y Objetivos</label>
+                                    <textarea id="cursoDescripcion" class="form-control" rows="3" placeholder="Contenidos clave, competencias y modalidad..." required></textarea>
+                                </div>
+                                <div class="row g-2 mb-4">
+                                    <div class="col" id="colCuposMax">
+                                        <label class="form-label-academic">Cupos Máximos</label>
+                                        <input type="number" id="cursoCuposMax" class="form-control" min="1" max="500" value="25" required>
+                                    </div>
+                                    <div class="col d-none" id="colCuposDisp">
+                                        <label class="form-label-academic">Cupos Disponibles</label>
+                                        <input type="number" id="cursoCuposDisp" class="form-control" min="0" max="500">
+                                    </div>
+                                </div>
+                                <button type="submit" id="btnSubmitCurso" class="btn btn-navy w-100 py-2">
+                                    <i class="bi bi-check2-circle me-2"></i>Publicar Programa
+                                </button>
+                            </form>
                         </div>
-                        <div class="mb-4">
-                            <label class="form-label text-muted small fw-bold">Cupos Máximos</label>
-                            <input type="number" id="cupos" class="form-control" required min="1">
+                    </div>
+                </div>
+
+                <!-- Tabla de Programas -->
+                <div class="col-lg-8">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Oferta Académica Vigente</h2>
+                            <span class="badge bg-light text-dark border" id="badgeTotalCursos">0 programas</span>
                         </div>
-                        <button type="submit" id="btnSubmit" class="btn btn-primary w-100">
-                            <i class="bi bi-save me-2"></i>Guardar Registro
-                        </button>
-                    </form>
+                        <div class="table-responsive">
+                            <table class="table table-academic table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Cód.</th>
+                                        <th>Programa Formativo</th>
+                                        <th style="width: 210px;">Disponibilidad</th>
+                                        <th class="text-end">Gestión</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaCursosBody">
+                                    <tr>
+                                        <td colspan="4" class="text-center py-5 text-muted">
+                                            <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                                            Cargando oferta académica desde Spring Boot...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Data Table -->
-        <div class="col-lg-8">
-            <div class="card h-100">
-                <div class="card-header">
-                    Listado de Talleres Activos
+        <!-- MÓDULO 2: MATRÍCULAS E INSCRIPCIONES -->
+        <div class="tab-pane fade" id="pane-matriculas" role="tabpanel">
+            <div class="row g-4">
+                <!-- Formulario de Matrícula Transaccional -->
+                <div class="col-lg-4">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <i class="bi bi-pencil-square me-2" style="color: var(--gold-600);"></i>Formalizar Matrícula
+                            </h2>
+                        </div>
+                        <div class="p-4">
+                            <div class="alert alert-light border small text-muted mb-3">
+                                <i class="bi bi-shield-check text-success me-1"></i>
+                                La inscripción ejecuta una transacción ACID en Spring Boot que valida vacantes y descuenta 1 cupo automáticamente.
+                            </div>
+                            <form id="formInscripcion">
+                                <div class="mb-3">
+                                    <label class="form-label-academic">Estudiante Matriculado</label>
+                                    <select id="selectAlumno" class="form-select" required>
+                                        <option value="">Seleccione un estudiante...</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-academic">Programa Académico</label>
+                                    <select id="selectCurso" class="form-select" required onchange="actualizarInfoCupoSelect()">
+                                        <option value="">Seleccione un programa...</option>
+                                    </select>
+                                    <div id="infoCupoSeleccionado" class="form-text mt-1"></div>
+                                </div>
+                                <button type="submit" class="btn btn-navy w-100 py-2 mt-2">
+                                    <i class="bi bi-award me-2"></i>Confirmar Inscripción
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-body p-0">
-                    <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead>
-                                <tr>
-                                    <th class="ps-4">ID</th>
-                                    <th>Taller</th>
-                                    <th>Ocupación</th>
-                                    <th class="text-end pe-4">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tablaCursos">
-                                <!-- Inyección de datos JS -->
-                            </tbody>
-                        </table>
+
+                <!-- Libro de Matrículas -->
+                <div class="col-lg-8">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Libro Oficial de Matrículas</h2>
+                            <span class="badge bg-light text-dark border" id="badgeTotalInscripciones">0 actas</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-academic table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Acta</th>
+                                        <th>Estudiante</th>
+                                        <th>Programa Inscrito</th>
+                                        <th>Fecha</th>
+                                        <th class="text-end">Evaluación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaInscripcionesBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5 text-muted">Sin registros cargados.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÓDULO 3: DIRECTORIO DE ESTUDIANTES -->
+        <div class="tab-pane fade" id="pane-alumnos" role="tabpanel">
+            <div class="row g-4">
+                <!-- Registro de Estudiante -->
+                <div class="col-lg-4">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <i class="bi bi-person-plus-fill me-2 text-primary"></i>Registrar Estudiante
+                            </h2>
+                        </div>
+                        <div class="p-4">
+                            <form id="formAlumno">
+                                <div class="mb-3">
+                                    <label class="form-label-academic">Nombres</label>
+                                    <input type="text" id="alumnoNombre" class="form-control" placeholder="Ej. Valentina" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label-academic">Apellidos</label>
+                                    <input type="text" id="alumnoApellido" class="form-control" placeholder="Ej. Rojas Muñoz" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label-academic">Correo Institucional</label>
+                                    <input type="email" id="alumnoEmail" class="form-control" placeholder="vrojas@educore.cl" required>
+                                </div>
+                                <button type="submit" class="btn btn-navy w-100 py-2">
+                                    <i class="bi bi-person-check me-2"></i>Incorporar al Padrón
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Estudiantes -->
+                <div class="col-lg-8">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Padrón de Estudiantes Activos</h2>
+                            <span class="badge bg-light text-dark border" id="badgeTotalAlumnos">0 estudiantes</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-academic table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Estudiante</th>
+                                        <th>Correo Institucional</th>
+                                        <th class="text-center">Cursos</th>
+                                        <th class="text-end">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaAlumnosBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5 text-muted">Sin registros cargados.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
     </div>
-</div>
+</main>
 
-<!-- Lógica del CRUD (Vanilla JS) -->
+<footer class="py-3">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <div>
+            <strong>EduCore Academy</strong> &bull; Arquitectura Enterprise Java 21, Spring Boot 3, JPA & OpenAPI
+        </div>
+        <div>
+            Desarrollado por <strong>Bastián Contreras</strong>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    const API_URL = 'http://localhost:8081/api/cursos';
-    let editando = false;
+    const API_BASE = 'https://java-elearning-platform.onrender.com';
 
-    // 1. LEER (READ)
-    async function cargarCursos() {
+    let cursosData = [];
+    let alumnosData = [];
+    let inscripcionesData = [];
+    let editandoCurso = false;
+
+    // Configurar enlace dinámico de retorno al portafolio
+    (function initPortfolioLink() {
+        const params = new URLSearchParams(window.location.search);
+        const portfolioUrl = params.get('portfolio');
+        if (portfolioUrl) {
+            document.getElementById('btnVolverPortafolio').href = portfolioUrl;
+        }
+    })();
+
+    function setApiStatus(state, text) {
+        const dot = document.getElementById('apiStatusDot');
+        const label = document.getElementById('apiStatusText');
+        dot.className = 'status-dot ' + state;
+        label.textContent = text;
+    }
+
+    async function sincronizarTodo() {
+        setApiStatus('', 'Conectando con API Render...');
         try {
-            const respuesta = await fetch(API_URL);
-            const cursos = await respuesta.json();
-            const tbody = document.getElementById('tablaCursos');
-            tbody.innerHTML = '';
+            const [resCursos, resAlumnos, resInscripciones] = await Promise.all([
+                fetch(`${API_BASE}/api/cursos`),
+                fetch(`${API_BASE}/api/alumnos`),
+                fetch(`${API_BASE}/api/inscripciones`)
+            ]);
 
-            cursos.forEach(curso => {
-                const cuposOcupados = curso.cuposMaximos - curso.cuposDisponibles;
-                const porcentaje = (cuposOcupados / curso.cuposMaximos) * 100;
-                let colorBarra = porcentaje > 80 ? 'bg-danger' : (porcentaje > 50 ? 'bg-warning' : 'bg-success');
+            if (!resCursos.ok || !resAlumnos.ok || !resInscripciones.ok) {
+                throw new Error('Error de respuesta en el servidor');
+            }
 
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td class="ps-4 text-muted fw-bold">#${curso.id}</td>
+            cursosData = await resCursos.json();
+            alumnosData = await resAlumnos.json();
+            inscripcionesData = await resInscripciones.json();
+
+            setApiStatus('online', 'API Spring Boot Activa');
+            actualizarKPIs();
+            poblarSelectoresMatricula();
+            aplicarFiltroGlobal();
+        } catch (err) {
+            console.error(err);
+            setApiStatus('error', 'Servidor iniciando o sin conexión');
+            document.getElementById('tablaCursosBody').innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-danger">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        El servicio en Render está despertando (cold start). Haz clic en <strong>Sincronizar registros</strong> en unos segundos.
+                    </td>
+                </tr>`;
+        }
+    }
+
+    function actualizarKPIs() {
+        const totalCursos = cursosData.length;
+        const totalAlumnos = alumnosData.length;
+        const totalInscripciones = inscripcionesData.length;
+
+        const cuposTotales = cursosData.reduce((acc, c) => acc + (c.cuposMaximos || 0), 0);
+        const cuposDisponibles = cursosData.reduce((acc, c) => acc + (c.cuposDisponibles || 0), 0);
+        const cuposOcupados = Math.max(0, cuposTotales - cuposDisponibles);
+        const porcentajeOcupacion = cuposTotales > 0 ? Math.round((cuposOcupados / cuposTotales) * 100) : 0;
+
+        document.getElementById('kpiCursos').textContent = totalCursos;
+        document.getElementById('kpiCuposTotales').textContent = `${cuposTotales} vacantes totales`;
+        document.getElementById('kpiAlumnos').textContent = totalAlumnos;
+        document.getElementById('kpiInscripciones').textContent = totalInscripciones;
+        document.getElementById('kpiOcupacion').textContent = `${porcentajeOcupacion}%`;
+        document.getElementById('kpiDisponibles').textContent = `${cuposDisponibles} cupos libres`;
+    }
+
+    function aplicarFiltroGlobal() {
+        const q = (document.getElementById('buscadorGlobal').value || '').toLowerCase().trim();
+
+        const cursosFiltrados = cursosData.filter(c =>
+            c.nombre.toLowerCase().includes(q) || (c.descripcion || '').toLowerCase().includes(q)
+        );
+        renderCursos(cursosFiltrados);
+
+        const alumnosFiltrados = alumnosData.filter(a =>
+            `${a.nombre} ${a.apellido}`.toLowerCase().includes(q) || a.email.toLowerCase().includes(q)
+        );
+        renderAlumnos(alumnosFiltrados);
+
+        const inscripcionesFiltradas = inscripcionesData.filter(i =>
+            `${i.alumno?.nombre} ${i.alumno?.apellido}`.toLowerCase().includes(q) ||
+            (i.curso?.nombre || '').toLowerCase().includes(q)
+        );
+        renderInscripciones(inscripcionesFiltradas);
+    }
+
+    function renderCursos(lista) {
+        const tbody = document.getElementById('tablaCursosBody');
+        document.getElementById('badgeTotalCursos').textContent = `${lista.length} programas`;
+
+        if (lista.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">No se encontraron programas académicos.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = lista.map(curso => {
+            const ocupados = Math.max(0, curso.cuposMaximos - curso.cuposDisponibles);
+            const pct = curso.cuposMaximos > 0 ? Math.round((ocupados / curso.cuposMaximos) * 100) : 0;
+            const barClass = pct >= 90 ? 'bg-danger' : (pct >= 65 ? 'bg-warning' : 'bg-success');
+            const sinCupo = curso.cuposDisponibles <= 0;
+
+            return `
+                <tr>
+                    <td class="fw-bold text-muted">#${String(curso.id).padStart(2, '0')}</td>
                     <td>
-                        <div class="fw-bold text-dark">${curso.nombre}</div>
-                        <div class="small text-muted text-truncate" style="max-width: 250px;">${curso.descripcion}</div>
+                        <div class="fw-bold text-dark">${escapeHtml(curso.nombre)}</div>
+                        <div class="small text-muted">${escapeHtml(curso.descripcion || '')}</div>
                     </td>
                     <td>
-                        <div class="small mb-1">${curso.cuposDisponibles} de ${curso.cuposMaximos} disponibles</div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold ${sinCupo ? 'text-danger' : 'text-dark'}">
+                                ${sinCupo ? 'Sin vacantes' : `${curso.cuposDisponibles} disponibles`}
+                            </span>
+                            <span class="text-muted">${ocupados}/${curso.cuposMaximos}</span>
+                        </div>
                         <div class="progress" style="height: 6px;">
-                            <div class="progress-bar ${colorBarra}" role="progressbar" style="width: ${porcentaje}%"></div>
+                            <div class="progress-bar ${barClass}" style="width: ${pct}%"></div>
                         </div>
                     </td>
-                    <td class="text-end pe-4">
-                        <button class="btn btn-outline-primary btn-action me-1" onclick='prepararEdicion(${JSON.stringify(curso)})' title="Editar">
+                    <td class="text-end text-nowrap">
+                        <button class="btn btn-sm btn-outline-success me-1" title="Matricular alumno en este curso"
+                            onclick="irAMatricularCurso(${curso.id})" ${sinCupo ? 'disabled' : ''}>
+                            <i class="bi bi-person-plus"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary me-1" title="Editar programa"
+                            onclick="prepararEdicionCurso(${curso.id})">
                             <i class="bi bi-pencil-square"></i>
                         </button>
-                        <button class="btn btn-outline-danger btn-action" onclick="eliminarCurso(${curso.id})" title="Eliminar">
+                        <button class="btn btn-sm btn-outline-danger" title="Eliminar programa"
+                            onclick="eliminarCurso(${curso.id})">
                             <i class="bi bi-trash3"></i>
                         </button>
                     </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        } catch (error) {
-            console.error('Error al cargar datos:', error);
-            alert("No se pudo conectar con el servidor Spring Boot.");
-        }
+                </tr>
+            `;
+        }).join('');
     }
 
-    // 2. CREAR Y ACTUALIZAR (CREATE / UPDATE)
+    function renderInscripciones(lista) {
+        const tbody = document.getElementById('tablaInscripcionesBody');
+        document.getElementById('badgeTotalInscripciones').textContent = `${lista.length} actas`;
+
+        if (lista.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">No hay matrículas registradas.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = lista.map(ins => {
+            const nombreCompleto = `${ins.alumno?.nombre || ''} ${ins.alumno?.apellido || ''}`.trim();
+            const notaBadge = ins.calificacion !== null && ins.calificacion !== undefined
+                ? `<span class="badge badge-grade px-2 py-1"><i class="bi bi-star-fill me-1"></i>${Number(ins.calificacion).toFixed(1)} / 7.0</span>`
+                : `<span class="badge bg-light text-secondary border">En curso</span>`;
+
+            return `
+                <tr>
+                    <td class="fw-bold text-muted">MAT-${String(ins.id).padStart(4, '0')}</td>
+                    <td>
+                        <div class="fw-semibold text-dark">${escapeHtml(nombreCompleto)}</div>
+                        <div class="small text-muted">${escapeHtml(ins.alumno?.email || '')}</div>
+                    </td>
+                    <td><span class="fw-semibold text-primary">${escapeHtml(ins.curso?.nombre || '')}</span></td>
+                    <td class="small text-muted">${escapeHtml(ins.fechaInscripcion || 'Hoy')}</td>
+                    <td class="text-end">${notaBadge}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderAlumnos(lista) {
+        const tbody = document.getElementById('tablaAlumnosBody');
+        document.getElementById('badgeTotalAlumnos').textContent = `${lista.length} estudiantes`;
+
+        if (lista.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">No se encontraron estudiantes.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = lista.map(al => {
+            const iniciales = `${(al.nombre || 'E')[0]}${(al.apellido || 'A')[0]}`.toUpperCase();
+            const cursosInscritos = inscripcionesData.filter(i => i.alumno?.id === al.id).length;
+
+            return `
+                <tr>
+                    <td class="fw-bold text-muted">#${al.id}</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="avatar-initials">${iniciales}</span>
+                            <div class="fw-semibold text-dark">${escapeHtml(al.nombre)} ${escapeHtml(al.apellido)}</div>
+                        </div>
+                    </td>
+                    <td class="small text-muted">${escapeHtml(al.email)}</td>
+                    <td class="text-center">
+                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
+                            ${cursosInscritos} ${cursosInscritos === 1 ? 'curso' : 'cursos'}
+                        </span>
+                    </td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-dark" onclick="irAMatricularAlumno(${al.id})">
+                            <i class="bi bi-plus-circle me-1"></i>Matricular
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function poblarSelectoresMatricula() {
+        const selAlumno = document.getElementById('selectAlumno');
+        const selCurso = document.getElementById('selectCurso');
+
+        const prevAlumno = selAlumno.value;
+        const prevCurso = selCurso.value;
+
+        selAlumno.innerHTML = '<option value="">Seleccione un estudiante...</option>' +
+            alumnosData.map(a => `<option value="${a.id}">${escapeHtml(a.nombre)} ${escapeHtml(a.apellido)} (${escapeHtml(a.email)})</option>`).join('');
+
+        selCurso.innerHTML = '<option value="">Seleccione un programa...</option>' +
+            cursosData.map(c => `<option value="${c.id}" ${c.cuposDisponibles <= 0 ? 'disabled' : ''}>
+                ${escapeHtml(c.nombre)} — ${c.cuposDisponibles} vacantes
+            </option>`).join('');
+
+        if (prevAlumno) selAlumno.value = prevAlumno;
+        if (prevCurso) selCurso.value = prevCurso;
+        actualizarInfoCupoSelect();
+    }
+
+    function actualizarInfoCupoSelect() {
+        const cursoId = Number(document.getElementById('selectCurso').value);
+        const infoDiv = document.getElementById('infoCupoSeleccionado');
+        const curso = cursosData.find(c => c.id === cursoId);
+        if (!curso) {
+            infoDiv.textContent = '';
+            return;
+        }
+        infoDiv.innerHTML = `<i class="bi bi-info-circle me-1 text-primary"></i>Quedan <strong>${curso.cuposDisponibles}</strong> de ${curso.cuposMaximos} cupos disponibles.`;
+    }
+
+    // CRUD CURSOS
     document.getElementById('formCurso').addEventListener('submit', async (e) => {
         e.preventDefault();
-        
         const id = document.getElementById('cursoId').value;
-        const cuposMax = parseInt(document.getElementById('cupos').value);
-        
-        const cursoPayload = {
-            nombre: document.getElementById('nombre').value,
-            descripcion: document.getElementById('descripcion').value,
+        const cuposMax = parseInt(document.getElementById('cursoCuposMax').value, 10);
+        const cuposDisp = editandoCurso
+            ? parseInt(document.getElementById('cursoCuposDisp').value, 10)
+            : cuposMax;
+
+        if (cuposDisp > cuposMax) {
+            Swal.fire('Validación de Cupos', 'Los cupos disponibles no pueden superar los cupos máximos.', 'warning');
+            return;
+        }
+
+        const payload = {
+            nombre: document.getElementById('cursoNombre').value.trim(),
+            descripcion: document.getElementById('cursoDescripcion').value.trim(),
             cuposMaximos: cuposMax,
-            cuposDisponibles: cuposMax // Se simplifica para la demostración
+            cuposDisponibles: cuposDisp
         };
 
         try {
-            const url = editando ? `${API_URL}/${id}` : API_URL;
-            const metodo = editando ? 'PUT' : 'POST';
+            const url = editandoCurso ? `${API_BASE}/api/cursos/${id}` : `${API_BASE}/api/cursos`;
+            const method = editandoCurso ? 'PUT' : 'POST';
 
-            const respuesta = await fetch(url, {
-                method: metodo,
+            const res = await fetch(url, {
+                method,
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(cursoPayload)
+                body: JSON.stringify(payload)
             });
 
-            if(respuesta.ok) {
-                cancelarEdicion();
-                cargarCursos();
-            }
-        } catch (error) {
-            console.error('Error al guardar:', error);
+            if (!res.ok) throw new Error('Error al guardar el programa');
+
+            Swal.fire({
+                icon: 'success',
+                title: editandoCurso ? 'Programa actualizado' : 'Programa publicado',
+                timer: 1500,
+                showConfirmButton: false
+            });
+
+            resetFormCurso();
+            await sincronizarTodo();
+        } catch (err) {
+            Swal.fire('Error', 'No se pudo guardar el programa en el servidor.', 'error');
         }
     });
 
-    // 3. PREPARAR EDICIÓN (Carga datos en el formulario)
-    function prepararEdicion(curso) {
-        editando = true;
-        document.getElementById('formTitle').innerText = "Editar Taller";
-        document.getElementById('formTitle').classList.add('text-primary');
-        document.getElementById('btnSubmit').innerHTML = '<i class="bi bi-arrow-repeat me-2"></i>Actualizar Registro';
-        document.getElementById('btnSubmit').classList.replace('btn-primary', 'btn-success');
-        document.getElementById('btnCancelar').classList.remove('d-none');
+    function prepararEdicionCurso(id) {
+        const curso = cursosData.find(c => c.id === id);
+        if (!curso) return;
 
+        editandoCurso = true;
         document.getElementById('cursoId').value = curso.id;
-        document.getElementById('nombre').value = curso.nombre;
-        document.getElementById('descripcion').value = curso.descripcion;
-        document.getElementById('cupos').value = curso.cuposMaximos;
+        document.getElementById('cursoNombre').value = curso.nombre;
+        document.getElementById('cursoDescripcion').value = curso.descripcion || '';
+        document.getElementById('cursoCuposMax').value = curso.cuposMaximos;
+        document.getElementById('cursoCuposDisp').value = curso.cuposDisponibles;
+
+        document.getElementById('colCuposDisp').classList.remove('d-none');
+        document.getElementById('btnCancelarCurso').classList.remove('d-none');
+        document.getElementById('cursoFormTitle').innerHTML = '<i class="bi bi-pencil-square me-2 text-warning"></i>Editar Programa';
+        document.getElementById('btnSubmitCurso').innerHTML = '<i class="bi bi-arrow-repeat me-2"></i>Guardar Cambios';
     }
 
-    // 4. CANCELAR EDICIÓN (Limpia el formulario)
-    function cancelarEdicion() {
-        editando = false;
+    function resetFormCurso() {
+        editandoCurso = false;
         document.getElementById('formCurso').reset();
         document.getElementById('cursoId').value = '';
-        
-        document.getElementById('formTitle').innerText = "Registrar Nuevo Taller";
-        document.getElementById('formTitle').classList.remove('text-primary');
-        document.getElementById('btnSubmit').innerHTML = '<i class="bi bi-save me-2"></i>Guardar Registro';
-        document.getElementById('btnSubmit').classList.replace('btn-success', 'btn-primary');
-        document.getElementById('btnCancelar').classList.add('d-none');
+        document.getElementById('colCuposDisp').classList.add('d-none');
+        document.getElementById('btnCancelarCurso').classList.add('d-none');
+        document.getElementById('cursoFormTitle').innerHTML = '<i class="bi bi-plus-square me-2 text-primary"></i>Nuevo Programa Académico';
+        document.getElementById('btnSubmitCurso').innerHTML = '<i class="bi bi-check2-circle me-2"></i>Publicar Programa';
     }
 
-    // 5. ELIMINAR (DELETE)
     async function eliminarCurso(id) {
-        if(confirm('¿Estás seguro de que deseas eliminar este taller? Esta acción no se puede deshacer.')) {
-            try {
-                const respuesta = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
-                if(respuesta.ok) {
-                    cargarCursos();
-                } else {
-                    alert("No se puede eliminar. Es probable que este curso ya tenga alumnos inscritos (Constraint de BD).");
-                }
-            } catch (error) {
-                console.error('Error al eliminar:', error);
+        const confirmacion = await Swal.fire({
+            title: '¿Eliminar programa académico?',
+            text: 'Si el programa posee estudiantes inscritos, la base de datos protegerá la integridad referencial.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#0f2544',
+            cancelButtonColor: '#64748b',
+            confirmButtonText: 'Sí, eliminar',
+            cancelButtonText: 'Cancelar'
+        });
+
+        if (!confirmacion.isConfirmed) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/api/cursos/${id}`, { method: 'DELETE' });
+            if (!res.ok) {
+                Swal.fire('Restricción Académica', 'No es posible eliminar un curso que ya tiene actas de matrícula asociadas.', 'warning');
+                return;
             }
+            Swal.fire({ icon: 'success', title: 'Programa eliminado', timer: 1400, showConfirmButton: false });
+            await sincronizarTodo();
+        } catch (err) {
+            Swal.fire('Error', 'No se pudo completar la operación.', 'error');
         }
     }
 
-    // Inicializar
-    cargarCursos();
+    // CREAR MATRÍCULA
+    document.getElementById('formInscripcion').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const alumnoId = document.getElementById('selectAlumno').value;
+        const cursoId = document.getElementById('selectCurso').value;
+
+        if (!alumnoId || !cursoId) return;
+
+        try {
+            const res = await fetch(`${API_BASE}/api/inscripciones?cursoId=${encodeURIComponent(cursoId)}&alumnoId=${encodeURIComponent(alumnoId)}`, {
+                method: 'POST'
+            });
+
+            if (!res.ok) {
+                throw new Error('Sin vacantes o error en matrícula');
+            }
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Matrícula Formalizada',
+                text: 'La vacante fue descontada y el acta quedó registrada.',
+                timer: 1800,
+                showConfirmButton: false
+            });
+
+            document.getElementById('formInscripcion').reset();
+            await sincronizarTodo();
+        } catch (err) {
+            Swal.fire('No se pudo matricular', 'Verifica que el programa aún tenga vacantes disponibles.', 'error');
+        }
+    });
+
+    // REGISTRAR ALUMNO
+    document.getElementById('formAlumno').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+            nombre: document.getElementById('alumnoNombre').value.trim(),
+            apellido: document.getElementById('alumnoApellido').value.trim(),
+            email: document.getElementById('alumnoEmail').value.trim()
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/api/alumnos`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) throw new Error('Error al registrar alumno');
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Estudiante incorporado',
+                timer: 1500,
+                showConfirmButton: false
+            });
+
+            document.getElementById('formAlumno').reset();
+            await sincronizarTodo();
+        } catch (err) {
+            Swal.fire('Error de Registro', 'Verifica que el correo institucional no esté duplicado.', 'error');
+        }
+    });
+
+    // Atajos entre pestañas
+    function irAMatricularCurso(cursoId) {
+        const trigger = document.getElementById('tab-matriculas-btn');
+        bootstrap.Tab.getOrCreateInstance(trigger).show();
+        document.getElementById('selectCurso').value = String(cursoId);
+        actualizarInfoCupoSelect();
+    }
+
+    function irAMatricularAlumno(alumnoId) {
+        const trigger = document.getElementById('tab-matriculas-btn');
+        bootstrap.Tab.getOrCreateInstance(trigger).show();
+        document.getElementById('selectAlumno').value = String(alumnoId);
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    // Carga inicial
+    sincronizarTodo();
 </script>
 </body>
 </html>
