@@ -1,4 +1,4 @@
-﻿package com.portafolio.elearning_api.controllers;
+package com.portafolio.elearning_api.controllers;
 
 import com.portafolio.elearning_api.models.Inscripcion;
 import com.portafolio.elearning_api.services.InscripcionService;
